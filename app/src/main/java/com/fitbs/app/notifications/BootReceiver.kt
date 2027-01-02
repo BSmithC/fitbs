@@ -16,8 +16,8 @@ class BootReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val db = FitBSDatabase.getInstance(context)
-                val enabled = db.reminderDao().getEnabled()
-                ReminderScheduler.scheduleAll(context, enabled)
+                val all = db.reminderDao().getAll()
+                ReminderScheduler.sync(context, all)
             } finally {
                 pending.finish()
             }

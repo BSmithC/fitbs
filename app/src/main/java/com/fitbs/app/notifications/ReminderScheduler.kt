@@ -26,7 +26,7 @@ object ReminderScheduler {
             return
         }
         cancelAlarm(context, reminder.id)
-        if (!reminder.enabled) return
+        if (!reminder.enabled || !reminder.notifyEnabled) return
 
         val nextTrigger = nextTriggerMillis(reminder) ?: return
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -56,6 +56,30 @@ object ReminderScheduler {
         }
     }
 
+    /**
+     * Reschedules enabled reminders and cancels any active alarm/work whose reminder was
+     * disabled or deleted. Prevents duplicates/stale alarms after edits.
+     */
+    fun sync(context: Context, reminders: List<ReminderSettingEntity>) {
+        val activeIds = reminders.map { it.id }.toSet()
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val knownIds = prefs.getStringSet(KEY_KNOWN_IDS, emptySet()).orEmpty().mapNotNull { it.toLongOrNull() }.toSet()
+
+        // Cancel removed reminders
+        (knownIds - activeIds).forEach { oldId ->
+            cancelAlarm(context, oldId)
+        }
+
+        // Water is a single periodic worker: cancel if no enabled water reminder exists.
+        val hasEnabledWater = reminders.any { it.type == "WATER" && it.enabled && it.notifyEnabled }
+        if (!hasEnabledWater) {
+            WorkManager.getInstance(context).cancelUniqueWork(WaterReminderWorker.UNIQUE_NAME)
+        }
+
+        reminders.forEach { schedule(context, it) }
+        prefs.edit().putStringSet(KEY_KNOWN_IDS, activeIds.map { it.toString() }.toSet()).apply()
+    }
+
     private fun cancelAlarm(context: Context, reminderId: Long) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, ReminderReceiver::class.java)
@@ -73,7 +97,7 @@ object ReminderScheduler {
 
     private fun scheduleWater(context: Context, reminder: ReminderSettingEntity) {
         val wm = WorkManager.getInstance(context)
-        if (!reminder.enabled) {
+        if (!reminder.enabled || !reminder.notifyEnabled) {
             wm.cancelUniqueWork(WaterReminderWorker.UNIQUE_NAME)
             return
         }
@@ -134,17 +158,50 @@ object ReminderScheduler {
     }
 
     fun nextTriggerMillis(reminder: ReminderSettingEntity): Long? {
-        val days = reminder.daysOfWeek.split(",").mapNotNull { it.trim().toIntOrNull() }.toSet()
+        val days = parseDays(reminder.daysOfWeek)
         if (days.isEmpty()) return null
         val now = LocalDateTime.now()
         for (offset in 0..7) {
             val candidateDate = now.toLocalDate().plusDays(offset.toLong())
             val dayOfWeek = candidateDate.dayOfWeek.value // 1=Mon..7=Sun
             if (dayOfWeek !in days) continue
-            var candidate = candidateDate.atTime(reminder.hour, reminder.minute)
+            val candidate = candidateDate.atTime(reminder.hour, reminder.minute)
             if (offset == 0 && !candidate.isAfter(now)) continue
             return candidate.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         }
         return null
     }
+
+    fun nextTriggerDateTime(reminder: ReminderSettingEntity): LocalDateTime? {
+        val days = parseDays(reminder.daysOfWeek)
+        if (days.isEmpty()) return null
+        val now = LocalDateTime.now()
+        for (offset in 0..7) {
+            val candidateDate = now.toLocalDate().plusDays(offset.toLong())
+            val dayOfWeek = candidateDate.dayOfWeek.value
+            if (dayOfWeek !in days) continue
+            val candidate = candidateDate.atTime(reminder.hour, reminder.minute)
+            if (offset == 0 && !candidate.isAfter(now)) continue
+            return candidate
+        }
+        return null
+    }
+
+    fun formatDays(daysOfWeek: String): String {
+        val days = parseDays(daysOfWeek).sorted()
+        if (days.isEmpty()) return "Sin días"
+        if (days == listOf(1, 2, 3, 4, 5, 6, 7)) return "Todos los días"
+        if (days == listOf(1, 2, 3, 4, 5)) return "Lun a Vie"
+        if (days == listOf(6, 7)) return "Fin de semana"
+        val labels = mapOf(1 to "Lun", 2 to "Mar", 3 to "Mié", 4 to "Jue", 5 to "Vie", 6 to "Sáb", 7 to "Dom")
+        return days.joinToString(", ") { labels[it] ?: it.toString() }
+    }
+
+    fun formatTime(hour: Int, minute: Int): String = "%02d:%02d".format(hour, minute)
+
+    fun parseDays(daysOfWeek: String): Set<Int> =
+        daysOfWeek.split(",").mapNotNull { it.trim().toIntOrNull() }.filter { it in 1..7 }.toSet()
+
+    private const val PREFS_NAME = "fitbs_reminder_scheduler"
+    private const val KEY_KNOWN_IDS = "known_reminder_ids"
 }

@@ -10,5 +10,8 @@ data class ExerciseLogEntity(
     val dateEpochDay: Long,
     val completed: Boolean = true,
     val weightLb: Double = 0.0,
-    val notes: String = ""
+    val notes: String = "",
+    val setsCompleted: Int = 0,
+    val repsCompleted: String = "",
+    val durationSeconds: Int = 0
 )

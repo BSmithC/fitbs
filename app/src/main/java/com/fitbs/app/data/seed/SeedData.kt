@@ -8,83 +8,158 @@ import com.fitbs.app.data.local.entity.WorkoutRoutineEntity
 
 object SeedData {
     fun foodItems(): List<FoodItemEntity> = listOf(
-        FoodItemEntity(name = "Huevos", caloriesPer100g = 143.0, proteinPer100g = 13.0, carbsPer100g = 1.1, fatPer100g = 10.0, referenceServingName = "1 huevo grande (50 g)", referenceServingGrams = 50.0, isEstimate = true),
-        FoodItemEntity(name = "Avena", caloriesPer100g = 389.0, proteinPer100g = 16.9, carbsPer100g = 66.3, fatPer100g = 6.9, referenceServingName = "1/2 taza (40 g)", referenceServingGrams = 40.0, isEstimate = true),
-        FoodItemEntity(name = "Guineo", caloriesPer100g = 89.0, proteinPer100g = 1.1, carbsPer100g = 22.8, fatPer100g = 0.3, referenceServingName = "1 mediano (118 g)", referenceServingGrams = 118.0, isEstimate = true),
-        FoodItemEntity(name = "Pechuga de pollo", caloriesPer100g = 165.0, proteinPer100g = 31.0, carbsPer100g = 0.0, fatPer100g = 3.6, referenceServingName = "1 porción (120 g)", referenceServingGrams = 120.0, isEstimate = true),
-        FoodItemEntity(name = "Arroz blanco cocido", caloriesPer100g = 130.0, proteinPer100g = 2.7, carbsPer100g = 28.2, fatPer100g = 0.3, referenceServingName = "1 taza (158 g)", referenceServingGrams = 158.0, isEstimate = true),
-        FoodItemEntity(name = "Habichuelas cocidas", caloriesPer100g = 127.0, proteinPer100g = 8.7, carbsPer100g = 22.8, fatPer100g = 0.5, referenceServingName = "1/2 taza (90 g)", referenceServingGrams = 90.0, isEstimate = true),
-        FoodItemEntity(name = "Pescado (tilapia)", caloriesPer100g = 96.0, proteinPer100g = 20.1, carbsPer100g = 0.0, fatPer100g = 1.7, referenceServingName = "1 filete (120 g)", referenceServingGrams = 120.0, isEstimate = true),
-        FoodItemEntity(name = "Batata cocida", caloriesPer100g = 86.0, proteinPer100g = 1.6, carbsPer100g = 20.1, fatPer100g = 0.1, referenceServingName = "1 mediana (130 g)", referenceServingGrams = 130.0, isEstimate = true),
+        FoodItemEntity(name = "Huevos enteros", caloriesPer100g = 143.0, proteinPer100g = 13.0, carbsPer100g = 1.1, fatPer100g = 10.0, referenceServingName = "2 huevos (100 g)", referenceServingGrams = 100.0, isEstimate = true),
+        FoodItemEntity(name = "Claras de huevo", caloriesPer100g = 52.0, proteinPer100g = 11.0, carbsPer100g = 0.7, fatPer100g = 0.2, referenceServingName = "3 claras (100 g)", referenceServingGrams = 100.0, isEstimate = true),
+        FoodItemEntity(name = "Avena natural", caloriesPer100g = 389.0, proteinPer100g = 16.9, carbsPer100g = 66.3, fatPer100g = 6.9, referenceServingName = "1/2 taza (40 g)", referenceServingGrams = 40.0, isEstimate = true),
+        FoodItemEntity(name = "Guineo / Banano", caloriesPer100g = 89.0, proteinPer100g = 1.1, carbsPer100g = 22.8, fatPer100g = 0.3, referenceServingName = "1 mediano (118 g)", referenceServingGrams = 118.0, isEstimate = true),
         FoodItemEntity(name = "Yogur griego natural", caloriesPer100g = 59.0, proteinPer100g = 10.3, carbsPer100g = 3.6, fatPer100g = 0.4, referenceServingName = "1 vaso (170 g)", referenceServingGrams = 170.0, isEstimate = true),
-        FoodItemEntity(name = "Almendras", caloriesPer100g = 579.0, proteinPer100g = 21.2, carbsPer100g = 21.6, fatPer100g = 49.9, referenceServingName = "1 puñado (28 g)", referenceServingGrams = 28.0, isEstimate = true),
-        FoodItemEntity(name = "Vegetales mixtos", caloriesPer100g = 35.0, proteinPer100g = 2.0, carbsPer100g = 7.0, fatPer100g = 0.2, referenceServingName = "1 taza (100 g)", referenceServingGrams = 100.0, isEstimate = true)
+        FoodItemEntity(name = "Almendras", caloriesPer100g = 579.0, proteinPer100g = 21.2, carbsPer100g = 21.6, fatPer100g = 49.9, referenceServingName = "1 porción (15 g)", referenceServingGrams = 15.0, isEstimate = true),
+        FoodItemEntity(name = "Pechuga de pollo a la plancha", caloriesPer100g = 165.0, proteinPer100g = 31.0, carbsPer100g = 0.0, fatPer100g = 3.6, referenceServingName = "1 porción (150 g)", referenceServingGrams = 150.0, isEstimate = true),
+        FoodItemEntity(name = "Arroz blanco cocido", caloriesPer100g = 130.0, proteinPer100g = 2.7, carbsPer100g = 28.2, fatPer100g = 0.3, referenceServingName = "1 porción (150 g)", referenceServingGrams = 150.0, isEstimate = true),
+        FoodItemEntity(name = "Habichuelas cocidas", caloriesPer100g = 127.0, proteinPer100g = 8.7, carbsPer100g = 22.8, fatPer100g = 0.5, referenceServingName = "1 porción (100 g)", referenceServingGrams = 100.0, isEstimate = true),
+        FoodItemEntity(name = "Ensalada verde mixta", caloriesPer100g = 25.0, proteinPer100g = 1.5, carbsPer100g = 4.5, fatPer100g = 0.2, referenceServingName = "1 plato (100 g)", referenceServingGrams = 100.0, isEstimate = true),
+        FoodItemEntity(name = "Aceite de oliva extra virgen", caloriesPer100g = 884.0, proteinPer100g = 0.0, carbsPer100g = 0.0, fatPer100g = 100.0, referenceServingName = "1 cda (5 g)", referenceServingGrams = 5.0, isEstimate = true),
+        FoodItemEntity(name = "Sándwich integral de atún", caloriesPer100g = 210.0, proteinPer100g = 18.0, carbsPer100g = 24.0, fatPer100g = 4.5, referenceServingName = "1 sándwich completo", referenceServingGrams = 180.0, isEstimate = true),
+        FoodItemEntity(name = "Filete de pescado a la plancha", caloriesPer100g = 96.0, proteinPer100g = 20.1, carbsPer100g = 0.0, fatPer100g = 1.7, referenceServingName = "1 filete (150 g)", referenceServingGrams = 150.0, isEstimate = true),
+        FoodItemEntity(name = "Batata asada / cocida", caloriesPer100g = 86.0, proteinPer100g = 1.6, carbsPer100g = 20.1, fatPer100g = 0.1, referenceServingName = "1 ración (200 g)", referenceServingGrams = 200.0, isEstimate = true),
+        FoodItemEntity(name = "Vegetales al vapor", caloriesPer100g = 35.0, proteinPer100g = 2.0, carbsPer100g = 7.0, fatPer100g = 0.2, referenceServingName = "1 taza (100 g)", referenceServingGrams = 100.0, isEstimate = true),
+        FoodItemEntity(name = "Aguacate fresco", caloriesPer100g = 160.0, proteinPer100g = 2.0, carbsPer100g = 8.5, fatPer100g = 14.7, referenceServingName = "1/4 unidad (50 g)", referenceServingGrams = 50.0, isEstimate = true)
     )
 
     fun routines(): List<WorkoutRoutineEntity> = listOf(
-        WorkoutRoutineEntity(id = 1, name = "Pecho, hombros y tríceps", dayOfWeek = 1, muscleGroups = "Pecho, Hombros, Tríceps", scheduledTime = "18:00"),
-        WorkoutRoutineEntity(id = 2, name = "Piernas y abdomen", dayOfWeek = 3, muscleGroups = "Piernas, Abdomen", scheduledTime = "18:00"),
-        WorkoutRoutineEntity(id = 3, name = "Espalda, bíceps y pecho", dayOfWeek = 6, muscleGroups = "Espalda, Bíceps, Pecho", scheduledTime = "13:30"),
-        WorkoutRoutineEntity(id = 4, name = "Piernas, glúteos y abdomen", dayOfWeek = 7, muscleGroups = "Piernas, Glúteos, Abdomen", scheduledTime = "09:00")
+        WorkoutRoutineEntity(id = 1, name = "Pecho y tríceps", dayOfWeek = 1, muscleGroups = "Pecho, Tríceps", scheduledTime = "18:00", difficulty = "Intermedio", durationMinutes = 55),
+        WorkoutRoutineEntity(id = 2, name = "Espalda y bíceps", dayOfWeek = 2, muscleGroups = "Espalda, Bíceps", scheduledTime = "06:00", difficulty = "Intermedio", durationMinutes = 50),
+        WorkoutRoutineEntity(id = 3, name = "Piernas y abdomen", dayOfWeek = 3, muscleGroups = "Piernas, Abdomen", scheduledTime = "18:00", difficulty = "Avanzado", durationMinutes = 60),
+        WorkoutRoutineEntity(id = 4, name = "Hombros y pecho", dayOfWeek = 4, muscleGroups = "Hombros, Pecho", scheduledTime = "06:00", difficulty = "Intermedio", durationMinutes = 50),
+        WorkoutRoutineEntity(id = 5, name = "Espalda y brazos", dayOfWeek = 5, muscleGroups = "Espalda, Brazos", scheduledTime = "06:00", difficulty = "Intermedio", durationMinutes = 50),
+        WorkoutRoutineEntity(id = 6, name = "Piernas, abdomen y cardio", dayOfWeek = 6, muscleGroups = "Piernas, Abdomen, Cardio", scheduledTime = "13:30", difficulty = "Intermedio", durationMinutes = 60)
     )
 
     fun exercises(): List<ExerciseEntity> = listOf(
-        // Lunes
-        ExerciseEntity(routineId = 1, name = "Press de banca", muscleGroup = "Pecho", sets = 4, reps = "8-12", restSeconds = 90),
-        ExerciseEntity(routineId = 1, name = "Press inclinado con mancuernas", muscleGroup = "Pecho", sets = 3, reps = "10-12", restSeconds = 75),
-        ExerciseEntity(routineId = 1, name = "Elevaciones laterales", muscleGroup = "Hombros", sets = 3, reps = "12-15", restSeconds = 60),
-        ExerciseEntity(routineId = 1, name = "Press militar", muscleGroup = "Hombros", sets = 3, reps = "8-10", restSeconds = 90),
-        ExerciseEntity(routineId = 1, name = "Extensión de tríceps en polea", muscleGroup = "Tríceps", sets = 3, reps = "10-12", restSeconds = 60),
-        ExerciseEntity(routineId = 1, name = "Fondos en banco", muscleGroup = "Tríceps", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true),
-        ExerciseEntity(routineId = 1, name = "Flexiones", muscleGroup = "Pecho", sets = 3, reps = "12-20", restSeconds = 60, isHomeAlternative = true),
+        // Lunes – Routine 1 (Pecho y Tríceps) - GIMNASIO
+        ExerciseEntity(routineId = 1, name = "Press de banca", muscleGroup = "Pecho", sets = 3, reps = "8-12", restSeconds = 90, notes = "Material: Barra y disco en banco plano", instructions = "Acuéstate sobre el banco plano. Desciende la barra con control hacia el pecho y empuja con fuerza explosiva.", commonMistakes = "Evita descolgar los hombros o arquear excesivamente la espalda baja.", sortOrder = 0),
+        ExerciseEntity(routineId = 1, name = "Press inclinado con mancuernas", muscleGroup = "Pecho", sets = 3, reps = "10-12", restSeconds = 75, notes = "Material: Banco inclinado y mancuernas", instructions = "Ajusta el banco a 30-45 grados. Empuja las mancuernas hacia arriba contrayendo la porción superior del pecho.", commonMistakes = "No juntes las mancuernas bruscamente al final del movimiento.", sortOrder = 1),
+        ExerciseEntity(routineId = 1, name = "Aperturas con mancuernas", muscleGroup = "Pecho", sets = 3, reps = "12-15", restSeconds = 60, notes = "Material: Banco plano y mancuernas", instructions = "Acuéstate en banco plano con codos ligeramente flexionados. Abre los brazos formando un arco hasta sentir el estiramiento en los pectorales.", commonMistakes = "No dobles los codos más de 30 grados.", sortOrder = 2),
+        ExerciseEntity(routineId = 1, name = "Fondos asistidos", muscleGroup = "Tríceps", sets = 3, reps = "10-12", restSeconds = 75, notes = "Material: Máquina de fondos o paralelas", instructions = "Mantén el cuerpo erguido con codos pegados al cuerpo. Baja con control hasta un ángulo de 90° y empuja hacia arriba.", commonMistakes = "Evita inclinar demasiado el torso hacia adelante.", sortOrder = 3),
+        ExerciseEntity(routineId = 1, name = "Extensión de tríceps en polea", muscleGroup = "Tríceps", sets = 3, reps = "10-12", restSeconds = 60, notes = "Material: Polea alta con barra o cuerda", instructions = "Mantén los codos pegados a los costados y empuja la polea hacia abajo focalizando el trabajo en el tríceps.", commonMistakes = "No despegues los codos del torso durante el recorrido.", sortOrder = 4),
+        ExerciseEntity(routineId = 1, name = "Extensión de tríceps sobre la cabeza", muscleGroup = "Tríceps", sets = 3, reps = "10-12", restSeconds = 60, notes = "Material: Mancuerna o polea baja", instructions = "Sostén la mancuerna o polea por encima de la cabeza y extiende los codos verticalmente.", commonMistakes = "No abras los codos hacia afuera durante la extensión.", sortOrder = 5),
 
-        // Miércoles
-        ExerciseEntity(routineId = 2, name = "Sentadilla", muscleGroup = "Piernas", sets = 4, reps = "8-12", restSeconds = 120),
-        ExerciseEntity(routineId = 2, name = "Prensa de piernas", muscleGroup = "Piernas", sets = 3, reps = "10-12", restSeconds = 90),
-        ExerciseEntity(routineId = 2, name = "Zancadas", muscleGroup = "Piernas", sets = 3, reps = "10 por pierna", restSeconds = 75),
-        ExerciseEntity(routineId = 2, name = "Peso muerto rumano", muscleGroup = "Piernas", sets = 3, reps = "10-12", restSeconds = 90),
-        ExerciseEntity(routineId = 2, name = "Plancha", muscleGroup = "Abdomen", sets = 3, reps = "30-45 seg", restSeconds = 45),
-        ExerciseEntity(routineId = 2, name = "Crunch abdominal", muscleGroup = "Abdomen", sets = 3, reps = "15-20", restSeconds = 45, isHomeAlternative = true),
-        ExerciseEntity(routineId = 2, name = "Sentadilla sin peso", muscleGroup = "Piernas", sets = 3, reps = "15-20", restSeconds = 60, isHomeAlternative = true),
+        // Lunes – Routine 1 (Pecho y Tríceps) - EN CASA
+        ExerciseEntity(routineId = 1, name = "Flexiones tradicionales", muscleGroup = "Pecho", sets = 3, reps = "12-20", restSeconds = 60, isHomeAlternative = true, notes = "Material: Sin equipo (peso corporal)", instructions = "Plancha alta con manos al ancho de hombros. Desciende el pecho rozando el suelo y empuja con fuerza.", commonMistakes = "No dejes caer la cadera ni arquees el cuello.", sortOrder = 6),
+        ExerciseEntity(routineId = 1, name = "Flexiones inclinadas", muscleGroup = "Pecho", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: Apoyo en pared, mesa o silla", instructions = "Apoya las manos en un elemento elevado para enfocar la porción inferior del pecho.", commonMistakes = "Mantén el cuerpo en línea recta.", sortOrder = 7),
+        ExerciseEntity(routineId = 1, name = "Flexiones declinadas", muscleGroup = "Pecho", sets = 3, reps = "10-12", restSeconds = 60, isHomeAlternative = true, notes = "Material: Pies elevados en silla o cama", instructions = "Coloca los pies elevados en una silla o cama y realiza flexiones para enfatizar el pecho superior.", commonMistakes = "No dejes caer el abdomen.", sortOrder = 8),
+        ExerciseEntity(routineId = 1, name = "Flexiones cerradas (diamante)", muscleGroup = "Tríceps", sets = 3, reps = "8-12", restSeconds = 60, isHomeAlternative = true, notes = "Material: Sin equipo (peso corporal)", instructions = "Coloca las manos juntas formando un diamante con los dedos. Desciende flexionando codos junto al tronco.", commonMistakes = "No abras en exceso los codos.", sortOrder = 9),
+        ExerciseEntity(routineId = 1, name = "Extensión de tríceps con mochila", muscleGroup = "Tríceps", sets = 3, reps = "10-12", restSeconds = 60, isHomeAlternative = true, notes = "Material: Mochila cargada con libros/botellas", instructions = "Toma la mochila por las asas sobre la cabeza y extiende los brazos hacia arriba.", commonMistakes = "Mantén la zona lumbar estable.", sortOrder = 10),
+        ExerciseEntity(routineId = 1, name = "Fondos en silla estable", muscleGroup = "Tríceps", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: Silla estable o borde de cama", instructions = "Apoya las manos en el borde de una silla fija con piernas extendidas. Flexiona los codos hacia atrás y sube.", commonMistakes = "Asegúrate de que la silla esté bien apoyada y no se desplace.", sortOrder = 11),
 
-        // Sábado
-        ExerciseEntity(routineId = 3, name = "Jalón al pecho", muscleGroup = "Espalda", sets = 4, reps = "8-12", restSeconds = 90),
-        ExerciseEntity(routineId = 3, name = "Remo con mancuerna", muscleGroup = "Espalda", sets = 3, reps = "10-12", restSeconds = 75),
-        ExerciseEntity(routineId = 3, name = "Curl con barra", muscleGroup = "Bíceps", sets = 3, reps = "10-12", restSeconds = 60),
-        ExerciseEntity(routineId = 3, name = "Curl martillo", muscleGroup = "Bíceps", sets = 3, reps = "12", restSeconds = 60),
-        ExerciseEntity(routineId = 3, name = "Press de banca plano", muscleGroup = "Pecho", sets = 3, reps = "8-10", restSeconds = 90),
-        ExerciseEntity(routineId = 3, name = "Remo con mochila", muscleGroup = "Espalda", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true),
-        ExerciseEntity(routineId = 3, name = "Curl con botellas/mochila", muscleGroup = "Bíceps", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true),
+        // Martes – Routine 2 (Espalda y Bíceps) - GIMNASIO
+        ExerciseEntity(routineId = 2, name = "Jalón al pecho", muscleGroup = "Espalda", sets = 3, reps = "8-12", restSeconds = 90, notes = "Material: Máquina jalón de polea alta", instructions = "Sujeta la barra con agarre ancho. Tracciona la barra hacia la parte superior del pecho contrayendo los dorsales.", commonMistakes = "No te inclines excesivamente hacia atrás durante la tracción.", sortOrder = 0),
+        ExerciseEntity(routineId = 2, name = "Remo sentado en polea", muscleGroup = "Espalda", sets = 3, reps = "10-12", restSeconds = 75, notes = "Material: Máquina remo sentado", instructions = "Espalda erguida, jala el agarre hacia el abdomen contrayendo la escápula.", commonMistakes = "No uses balanceo lumbar.", sortOrder = 1),
+        ExerciseEntity(routineId = 2, name = "Remo con mancuerna", muscleGroup = "Espalda", sets = 3, reps = "10-12", restSeconds = 75, notes = "Material: Banco plano y mancuerna", instructions = "Apoya una rodilla y mano en el banco. Trae la mancuerna hacia la cadera manteniendo el codo pegado al cuerpo.", commonMistakes = "Evita rotar la columna al subir la carga.", sortOrder = 2),
+        ExerciseEntity(routineId = 2, name = "Face pull", muscleGroup = "Hombros", sets = 3, reps = "12-15", restSeconds = 60, notes = "Material: Polea alta con cuerda", instructions = "Jala la cuerda hacia el rostro separando las manos y rotando los hombros hacia atrás.", commonMistakes = "No lleves la cuerda hacia el pecho.", sortOrder = 3),
+        ExerciseEntity(routineId = 2, name = "Curl de bíceps con barra", muscleGroup = "Bíceps", sets = 3, reps = "10-12", restSeconds = 60, notes = "Material: Barra Z o recta", instructions = "De pie con agarre supino al ancho de los hombros. Flexiona los codos hacia arriba manteniendo el torso recto.", commonMistakes = "No muevas los codos hacia adelante durante el movimiento.", sortOrder = 4),
+        ExerciseEntity(routineId = 2, name = "Curl martillo", muscleGroup = "Bíceps", sets = 3, reps = "12", restSeconds = 60, notes = "Material: Mancuernas", instructions = "Sostén las mancuernas con agarre neutro (palmas mirándose). Flexiona los codos manteniendo la posición neutra de muñeca.", commonMistakes = "No balancees la parte superior del cuerpo.", sortOrder = 5),
 
-        // Domingo
-        ExerciseEntity(routineId = 4, name = "Hip thrust", muscleGroup = "Glúteos", sets = 4, reps = "10-12", restSeconds = 90),
-        ExerciseEntity(routineId = 4, name = "Peso muerto sumo", muscleGroup = "Piernas", sets = 3, reps = "8-10", restSeconds = 120),
-        ExerciseEntity(routineId = 4, name = "Step-ups", muscleGroup = "Piernas", sets = 3, reps = "10 por pierna", restSeconds = 75),
-        ExerciseEntity(routineId = 4, name = "Abducción de cadera", muscleGroup = "Glúteos", sets = 3, reps = "12-15", restSeconds = 60),
-        ExerciseEntity(routineId = 4, name = "Elevación de piernas", muscleGroup = "Abdomen", sets = 3, reps = "12-15", restSeconds = 45),
-        ExerciseEntity(routineId = 4, name = "Puente de glúteos", muscleGroup = "Glúteos", sets = 3, reps = "15-20", restSeconds = 45, isHomeAlternative = true),
-        ExerciseEntity(routineId = 4, name = "Abdominales bicicleta", muscleGroup = "Abdomen", sets = 3, reps = "20", restSeconds = 45, isHomeAlternative = true)
+        // Martes – Routine 2 (Espalda y Bíceps) - EN CASA
+        ExerciseEntity(routineId = 2, name = "Remo inclinando con mochila", muscleGroup = "Espalda", sets = 3, reps = "10-12", restSeconds = 75, isHomeAlternative = true, notes = "Material: Mochila con peso (libros/botellas)", instructions = "Inclina el torso 45° con la espalda recta. Jala la mochila hacia el abdomen apretando los dorsales.", commonMistakes = "No encorves la espalda baja.", sortOrder = 6),
+        ExerciseEntity(routineId = 2, name = "Remo a una mano con mochila", muscleGroup = "Espalda", sets = 3, reps = "10-12", restSeconds = 75, isHomeAlternative = true, notes = "Material: Mochila cargada y mesa/silla", instructions = "Apoya una mano en la mesa o silla y jala la mochila con la otra mano hacia la cadera.", commonMistakes = "Evita balancear la cadera.", sortOrder = 7),
+        ExerciseEntity(routineId = 2, name = "Extensiones Superman", muscleGroup = "Espalda", sets = 3, reps = "12-15", restSeconds = 45, isHomeAlternative = true, notes = "Material: Sin equipo (colchoneta/suelo)", instructions = "Boca abajo en el suelo. Eleva simultáneamente pecho y piernas despegándolos unos centímetros del suelo.", commonMistakes = "No des tirones bruscos con el cuello.", sortOrder = 8),
+        ExerciseEntity(routineId = 2, name = "Pullover con mochila", muscleGroup = "Espalda", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: Mochila cargada en cama/suelo", instructions = "Acuéstate boca arriba, sostiene la mochila sobre el pecho con codos extendidos y llévala hacia atrás por encima de la cabeza.", commonMistakes = "No dobles los codos durante el movimiento.", sortOrder = 9),
+        ExerciseEntity(routineId = 2, name = "Curl de bíceps con botellas", muscleGroup = "Bíceps", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: 2 botellas grandes de agua", instructions = "Toma una botella de agua llena en cada mano y realiza flexiones de bíceps concentradas.", commonMistakes = "Mantén los codos fijos a los lados.", sortOrder = 10),
+        ExerciseEntity(routineId = 2, name = "Curl martillo con botellas", muscleGroup = "Bíceps", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: 2 botellas de agua (agarre neutro)", instructions = "Sostén las botellas verticalmente con las palmas mirándose y eleva con flexión de codo.", commonMistakes = "No uses impulso de hombros.", sortOrder = 11),
+
+        // Miércoles – Routine 3 (Piernas y Abdomen) - GIMNASIO
+        ExerciseEntity(routineId = 3, name = "Sentadilla con barra", muscleGroup = "Piernas", sets = 3, reps = "8-12", restSeconds = 120, notes = "Material: Racks de sentadillas y barra", instructions = "Coloca la barra sobre los trapecios. Coloca los pies al ancho de hombros y desciende hasta que los muslos estén paralelos al suelo.", commonMistakes = "Evita llevar las rodillas hacia adentro durante el ascenso.", sortOrder = 0),
+        ExerciseEntity(routineId = 3, name = "Prensa de piernas", muscleGroup = "Piernas", sets = 3, reps = "10-12", restSeconds = 90, notes = "Material: Máquina de prensa 45°", instructions = "Empuja la plataforma con los talones firmes en la placa.", commonMistakes = "No bloquees las rodillas al extender.", sortOrder = 1),
+        ExerciseEntity(routineId = 3, name = "Peso muerto rumano", muscleGroup = "Piernas", sets = 3, reps = "10-12", restSeconds = 90, notes = "Material: Barra o mancuernas", instructions = "Flexión ligera de rodillas, empuja la cadera hacia atrás sintiendo el estiramiento en los isquiotibiales.", commonMistakes = "No encorves la espalda baja.", sortOrder = 2),
+        ExerciseEntity(routineId = 3, name = "Curl femoral sentado", muscleGroup = "Piernas", sets = 3, reps = "10-12", restSeconds = 60, notes = "Material: Máquina curl femoral", instructions = "Flexiona las rodillas hacia abajo apretando los isquiotibiales.", commonMistakes = "No despegues la espalda del respaldo.", sortOrder = 3),
+        ExerciseEntity(routineId = 3, name = "Elevación de pantorrillas", muscleGroup = "Pantorrillas", sets = 4, reps = "15-20", restSeconds = 45, notes = "Material: Máquina de gemelos o escalón", instructions = "De pie en un escalón o máquina. Eleva los talones al máximo sintiendo la contracción en los gemelos y desciende despacio.", commonMistakes = "No rebotes rápidamente en el punto inferior.", sortOrder = 4),
+        ExerciseEntity(routineId = 3, name = "Plancha abdominal", muscleGroup = "Abdomen", sets = 3, reps = "30-45 seg", restSeconds = 45, notes = "Material: Colchoneta", instructions = "Mantén la alineación de cabeza a talones apretando el abdomen.", commonMistakes = "No dejes caer la cadera.", sortOrder = 5),
+
+        // Miércoles – Routine 3 (Piernas y Abdomen) - EN CASA
+        ExerciseEntity(routineId = 3, name = "Sentadillas libres", muscleGroup = "Piernas", sets = 3, reps = "15-20", restSeconds = 60, isHomeAlternative = true, notes = "Material: Sin equipo (peso corporal)", instructions = "Desciende rompiendo el paralelo con los muslos, empujando con talones.", commonMistakes = "No levantes los talones del suelo.", sortOrder = 6),
+        ExerciseEntity(routineId = 3, name = "Zancadas estáticas", muscleGroup = "Piernas", sets = 3, reps = "12 por pierna", restSeconds = 60, isHomeAlternative = true, notes = "Material: Sin equipo (peso corporal)", instructions = "Paso largo adelante, desciende la rodilla trasera hasta casi tocar el suelo.", commonMistakes = "No inclines la rodilla delantera sobre la punta del pie.", sortOrder = 7),
+        ExerciseEntity(routineId = 3, name = "Sentadilla sumo sin peso", muscleGroup = "Piernas", sets = 3, reps = "15-20", restSeconds = 60, isHomeAlternative = true, notes = "Material: Sin equipo (postura ancha)", instructions = "Pies abiertos más del ancho de hombros con puntas a 45°. Baja apretando aductores y glúteos.", commonMistakes = "Mantén el pecho erguido.", sortOrder = 8),
+        ExerciseEntity(routineId = 3, name = "Puente de glúteos en suelo", muscleGroup = "Glúteos", sets = 3, reps = "15-20", restSeconds = 45, isHomeAlternative = true, notes = "Material: Suelo o colchoneta", instructions = "Boca arriba, flexiona rodillas y eleva la cadera contraíendo los glúteos arriba.", commonMistakes = "No hiperextiendas la espalda baja.", sortOrder = 9),
+        ExerciseEntity(routineId = 3, name = "Elevación de pantorrillas de pie", muscleGroup = "Pantorrillas", sets = 4, reps = "20", restSeconds = 45, isHomeAlternative = true, notes = "Material: Escalón o borde firme", instructions = "Eleva talones con apoyo ligero en pared.", commonMistakes = "No aceleres la bajada.", sortOrder = 10),
+        ExerciseEntity(routineId = 3, name = "Plancha abdominal", muscleGroup = "Abdomen", sets = 3, reps = "30-45 seg", restSeconds = 45, isHomeAlternative = true, notes = "Material: Suelo / colchoneta", instructions = "Apoya antebrazos y sostiene el core en tensión.", commonMistakes = "No arquees la zona lumbar.", sortOrder = 11),
+
+        // Jueves – Routine 4 (Hombros y Pecho) - GIMNASIO
+        ExerciseEntity(routineId = 4, name = "Press de hombros con mancuernas", muscleGroup = "Hombros", sets = 3, reps = "8-10", restSeconds = 90, notes = "Material: Mancuernas y banco 90°", instructions = "Sentado con mancuernas a nivel de los hombros. Empuja hacia arriba hasta extender los brazos.", commonMistakes = "No choques las mancuernas arriba.", sortOrder = 0),
+        ExerciseEntity(routineId = 4, name = "Elevaciones laterales", muscleGroup = "Hombros", sets = 3, reps = "12-15", restSeconds = 60, notes = "Material: Mancuernas livianas", instructions = "De pie con mancuernas a los lados. Eleva los brazos lateralmente hasta la altura de los hombros manteniendo una leve flexión de codos.", commonMistakes = "No uses impulso del torso para levantar las cargas.", sortOrder = 1),
+        ExerciseEntity(routineId = 4, name = "Pájaros con mancuernas", muscleGroup = "Hombros", sets = 3, reps = "12-15", restSeconds = 60, notes = "Material: Mancuernas", instructions = "Inclinado hacia adelante. Eleva los brazos hacia los lados apretando el deltoides posterior.", commonMistakes = "No encorves los hombros.", sortOrder = 2),
+        ExerciseEntity(routineId = 4, name = "Press inclinado", muscleGroup = "Pecho", sets = 3, reps = "10-12", restSeconds = 75, notes = "Material: Barra y banco inclinado", instructions = "Banco a 30 grados. Empuja con fuerza concéntrica en el pecho superior.", commonMistakes = "No bajes la barra bruscamente.", sortOrder = 3),
+        ExerciseEntity(routineId = 4, name = "Aperturas en polea", muscleGroup = "Pecho", sets = 3, reps = "12-15", restSeconds = 60, notes = "Material: Crossover de poleas", instructions = "Cruza las poleas frente al pecho apretando los pectorales.", commonMistakes = "No estires los codos completamente.", sortOrder = 4),
+        ExerciseEntity(routineId = 4, name = "Flexiones", muscleGroup = "Pecho", sets = 3, reps = "12-20", restSeconds = 60, isHomeAlternative = true, notes = "Material: Peso corporal", sortOrder = 5),
+
+        // Jueves – Routine 4 (Hombros y Pecho) - EN CASA
+        ExerciseEntity(routineId = 4, name = "Flexiones Pike", muscleGroup = "Hombros", sets = 3, reps = "8-12", restSeconds = 75, isHomeAlternative = true, notes = "Material: Sin equipo (posición V invertida)", instructions = "Adopta posición V invertida levantando la cadera. Baja la cabeza hacia el suelo flexionando codos y empuja.", commonMistakes = "No abras demasiado los codos hacia afuera.", sortOrder = 6),
+        ExerciseEntity(routineId = 4, name = "Elevaciones laterales con botellas", muscleGroup = "Hombros", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: 2 botellas de agua", instructions = "Eleva los brazos hacia los lados sosteniendo botellas de agua con movimiento controlado.", commonMistakes = "No encorves el torso.", sortOrder = 7),
+        ExerciseEntity(routineId = 4, name = "Press de hombros con mochila", muscleGroup = "Hombros", sets = 3, reps = "10-12", restSeconds = 75, isHomeAlternative = true, notes = "Material: Mochila con peso (libros)", instructions = "De pie o sentado, sostén la mochila frente al pecho y empuja por encima de la cabeza.", commonMistakes = "No arquear la espalda.", sortOrder = 8),
+        ExerciseEntity(routineId = 4, name = "Flexiones tradicionales", muscleGroup = "Pecho", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: Sin equipo (peso corporal)", instructions = "Baja el pecho en flexión completa activando pectorales.", commonMistakes = "No descolgar hombros.", sortOrder = 9),
+        ExerciseEntity(routineId = 4, name = "Aperturas con botellas", muscleGroup = "Pecho", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: 2 botellas de agua en suelo/cama", instructions = "Acuéstate de espaldas y realiza el arco de apertura con botellas de agua.", commonMistakes = "Controla la fase excéntrica.", sortOrder = 10),
+        ExerciseEntity(routineId = 4, name = "Elevaciones frontales con botellas", muscleGroup = "Hombros", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: 2 botellas de agua", instructions = "Eleva las botellas al frente hasta la altura de los ojos de forma alternativa.", commonMistakes = "Evita balanceo de cadera.", sortOrder = 11),
+
+        // Viernes – Routine 5 (Espalda y Brazos) - GIMNASIO
+        ExerciseEntity(routineId = 5, name = "Jalón con agarre cerrado", muscleGroup = "Espalda", sets = 3, reps = "8-12", restSeconds = 90, notes = "Material: Polea alta con agarre V", instructions = "Agarre estrecho neutro. Jala hacia la parte inferior del pecho.", commonMistakes = "No arquees excesivamente la columna.", sortOrder = 0),
+        ExerciseEntity(routineId = 5, name = "Remo en máquina", muscleGroup = "Espalda", sets = 3, reps = "10-12", restSeconds = 75, notes = "Material: Máquina remo divergente", instructions = "Pecho firme en el apoyo. Jala los agarres apretando las escápulas.", commonMistakes = "No despegues el pecho del cojín.", sortOrder = 1),
+        ExerciseEntity(routineId = 5, name = "Pullover en polea alta", muscleGroup = "Espalda", sets = 3, reps = "12-15", restSeconds = 60, notes = "Material: Polea y barra recta", instructions = "Brazos casi rectos, lleva la barra hacia los muslos sintiendo el dorsal.", commonMistakes = "No doblando los codos durante la bajada.", sortOrder = 2),
+        ExerciseEntity(routineId = 5, name = "Curl alterno con mancuernas", muscleGroup = "Bíceps", sets = 3, reps = "10-12", restSeconds = 60, notes = "Material: Mancuernas", instructions = "Alterna brazo derecho e izquierdo supinando la muñeca en el ascenso.", commonMistakes = "Evita el balanceo del hombro.", sortOrder = 3),
+        ExerciseEntity(routineId = 5, name = "Curl en polea baja", muscleGroup = "Bíceps", sets = 3, reps = "10-12", restSeconds = 60, notes = "Material: Polea baja", instructions = "Mantén tensión constante en los bíceps durante todo el recorrido.", commonMistakes = "No despegues los codos.", sortOrder = 4),
+        ExerciseEntity(routineId = 5, name = "Extensión de tríceps", muscleGroup = "Tríceps", sets = 3, reps = "10-12", restSeconds = 60, notes = "Material: Polea alta", instructions = "Empuje concentrado hacia abajo extendiendo codos.", commonMistakes = "No separes codos.", sortOrder = 5),
+
+        // Viernes – Routine 5 (Espalda y Brazos) - EN CASA
+        ExerciseEntity(routineId = 5, name = "Remo inclinado con mochila", muscleGroup = "Espalda", sets = 3, reps = "10-12", restSeconds = 75, isHomeAlternative = true, notes = "Material: Mochila cargada con libros", instructions = "Torso inclinado 45°, jala la mochila hacia el ombligo apretando escápulas.", commonMistakes = "No encorves la espalda.", sortOrder = 6),
+        ExerciseEntity(routineId = 5, name = "Remo a una mano con mochila", muscleGroup = "Espalda", sets = 3, reps = "10-12", restSeconds = 75, isHomeAlternative = true, notes = "Material: Mochila y apoyo en mesa", instructions = "Trae la mochila hacia la cadera manteniendo codo pegado.", commonMistakes = "Evita girar el torso.", sortOrder = 7),
+        ExerciseEntity(routineId = 5, name = "Extensiones Superman", muscleGroup = "Espalda", sets = 3, reps = "12-15", restSeconds = 45, isHomeAlternative = true, notes = "Material: Suelo / colchoneta", instructions = "Eleva brazos y piernas en suelo boca abajo.", commonMistakes = "No tironear el cuello.", sortOrder = 8),
+        ExerciseEntity(routineId = 5, name = "Curl alterno con botellas", muscleGroup = "Bíceps", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: 2 botellas de agua", instructions = "Alterna flexión de codo con botellas sintiendo la supinación.", commonMistakes = "Mantén codos fijos.", sortOrder = 9),
+        ExerciseEntity(routineId = 5, name = "Curl martillo con botellas", muscleGroup = "Bíceps", sets = 3, reps = "12-15", restSeconds = 60, isHomeAlternative = true, notes = "Material: 2 botellas de agua", instructions = "Agarre neutro vertical subiendo botellas con control.", commonMistakes = "No balancees el cuerpo.", sortOrder = 10),
+        ExerciseEntity(routineId = 5, name = "Extensión de tríceps con mochila", muscleGroup = "Tríceps", sets = 3, reps = "10-12", restSeconds = 60, isHomeAlternative = true, notes = "Material: Mochila por encima de la cabeza", instructions = "Extiende la mochila hacia arriba flexionando sólo los codos.", commonMistakes = "No abras codos al costado.", sortOrder = 11),
+
+        // Sábado – Routine 6 (Piernas, Abdomen y Cardio) - GIMNASIO
+        ExerciseEntity(routineId = 6, name = "Sentadilla goblet", muscleGroup = "Piernas", sets = 3, reps = "10-12", restSeconds = 75, notes = "Material: Pesa rusa o mancuerna", instructions = "Sostén una mancuerna o pesa rusa pegada al pecho. Desciende manteniendo el torso erguido y las rodillas alineadas con las puntas de los pies.", commonMistakes = "No inclines el tronco excesivamente hacia adelante.", sortOrder = 0),
+        ExerciseEntity(routineId = 6, name = "Extensión de piernas", muscleGroup = "Piernas", sets = 3, reps = "12-15", restSeconds = 60, notes = "Material: Máquina extensión cuádriceps", instructions = "Extiende las rodillas contrayendo los cuádriceps en la parte alta.", commonMistakes = "No uses impulso excesivo.", sortOrder = 1),
+        ExerciseEntity(routineId = 6, name = "Curl femoral", muscleGroup = "Piernas", sets = 3, reps = "10-12", restSeconds = 60, notes = "Material: Máquina femoral tumba o sentada", instructions = "Flexión fluida apretando los isquiotibiales.", commonMistakes = "No levantar la cadera.", sortOrder = 2),
+        ExerciseEntity(routineId = 6, name = "Elevación de talones", muscleGroup = "Pantorrillas", sets = 4, reps = "15-20", restSeconds = 45, notes = "Material: Máquina gemelos", instructions = "Eleva talones al máximo y desciende despacio.", commonMistakes = "Evita rebotar.", sortOrder = 3),
+        ExerciseEntity(routineId = 6, name = "Crunch abdominal", muscleGroup = "Abdomen", sets = 3, reps = "15-20", restSeconds = 45, notes = "Material: Colchoneta", instructions = "Contracción concentrada del recto abdominal.", commonMistakes = "No tirar del cuello.", sortOrder = 4),
+        ExerciseEntity(routineId = 6, name = "Bicicleta o caminata ligera", muscleGroup = "Cardio", sets = 1, reps = "15-20 min", restSeconds = 0, notes = "Material: Bicicleta estática / Caminadora", instructions = "Cardio de intensidad moderada para recuperación y quema calórica.", commonMistakes = "Mantén ritmo constante.", sortOrder = 5),
+
+        // Sábado – Routine 6 (Piernas, Abdomen y Cardio) - EN CASA
+        ExerciseEntity(routineId = 6, name = "Sentadilla goblet con mochila", muscleGroup = "Piernas", sets = 3, reps = "12-15", restSeconds = 75, isHomeAlternative = true, notes = "Material: Mochila cargada al pecho", instructions = "Abraza la mochila contra el pecho y realiza sentadillas profundas.", commonMistakes = "Mantén talones en el suelo.", sortOrder = 6),
+        ExerciseEntity(routineId = 6, name = "Zancadas hacia atrás", muscleGroup = "Piernas", sets = 3, reps = "12 por pierna", restSeconds = 60, isHomeAlternative = true, notes = "Material: Sin equipo (peso corporal)", instructions = "Da un paso hacia atrás bajando la rodilla con control.", commonMistakes = "No desestabilizar la rodilla delantera.", sortOrder = 7),
+        ExerciseEntity(routineId = 6, name = "Peso muerto rumano con mochila", muscleGroup = "Piernas", sets = 3, reps = "12-15", restSeconds = 75, isHomeAlternative = true, notes = "Material: Mochila cargada por asas", instructions = "Lleva la cadera atrás rozando la mochila por las piernas.", commonMistakes = "No doblar la columna.", sortOrder = 8),
+        ExerciseEntity(routineId = 6, name = "Puente de glúteos en suelo", muscleGroup = "Glúteos", sets = 3, reps = "15-20", restSeconds = 45, isHomeAlternative = true, notes = "Material: Suelo / colchoneta", instructions = "Eleva cadera contrayendo glúteos arriba.", commonMistakes = "No hiperarquear lumbar.", sortOrder = 9),
+        ExerciseEntity(routineId = 6, name = "Crunch abdominal", muscleGroup = "Abdomen", sets = 3, reps = "15-20", restSeconds = 45, isHomeAlternative = true, notes = "Material: Suelo / colchoneta", instructions = "Flexión abdominal alta despegando escápulas.", commonMistakes = "No jalar cuello.", sortOrder = 10),
+        ExerciseEntity(routineId = 6, name = "Marcha rápida en el sitio", muscleGroup = "Cardio", sets = 1, reps = "15-20 min", restSeconds = 0, isHomeAlternative = true, notes = "Material: Sin equipo (espacio libre)", instructions = "Eleva rodillas a ritmo constante aeróbico en tu sala o habitación.", commonMistakes = "Mantén respiración rítmica.", sortOrder = 11)
     )
 
+    fun catalogExercises(): List<ExerciseEntity> = exercises().map { it.copy(routineId = 0) }
+
     fun scheduleBlocks(): List<ScheduleBlockEntity> = listOf(
-        // Trabajo L-V
+        // Trabajo L-V (08:00 - 17:00)
         ScheduleBlockEntity(title = "Trabajo", type = "WORK", dayOfWeek = 1, startTime = "08:00", endTime = "17:00"),
         ScheduleBlockEntity(title = "Trabajo", type = "WORK", dayOfWeek = 2, startTime = "08:00", endTime = "17:00"),
         ScheduleBlockEntity(title = "Trabajo", type = "WORK", dayOfWeek = 3, startTime = "08:00", endTime = "17:00"),
         ScheduleBlockEntity(title = "Trabajo", type = "WORK", dayOfWeek = 4, startTime = "08:00", endTime = "17:00"),
         ScheduleBlockEntity(title = "Trabajo", type = "WORK", dayOfWeek = 5, startTime = "08:00", endTime = "17:00"),
+
         // Universidad
-        ScheduleBlockEntity(title = "Universidad", type = "UNIVERSITY", dayOfWeek = 2, startTime = "19:00", endTime = "22:00"),
-        ScheduleBlockEntity(title = "Universidad", type = "UNIVERSITY", dayOfWeek = 4, startTime = "18:00", endTime = "21:00"),
-        ScheduleBlockEntity(title = "Universidad", type = "UNIVERSITY", dayOfWeek = 5, startTime = "17:00", endTime = "22:00", notes = "Conflicto con salida del trabajo: configurar conexión desde el trabajo."),
-        ScheduleBlockEntity(title = "Universidad", type = "UNIVERSITY", dayOfWeek = 6, startTime = "08:00", endTime = "12:00"),
-        ScheduleBlockEntity(title = "Universidad", type = "UNIVERSITY", dayOfWeek = 6, startTime = "19:00", endTime = "20:00"),
-        // Gimnasio
-        ScheduleBlockEntity(title = "Gimnasio", type = "GYM", dayOfWeek = 1, startTime = "18:00", endTime = "19:30"),
-        ScheduleBlockEntity(title = "Gimnasio", type = "GYM", dayOfWeek = 3, startTime = "18:00", endTime = "19:30"),
-        ScheduleBlockEntity(title = "Gimnasio", type = "GYM", dayOfWeek = 6, startTime = "13:30", endTime = "15:00"),
-        ScheduleBlockEntity(title = "Gimnasio", type = "GYM", dayOfWeek = 7, startTime = "09:00", endTime = "10:30"),
-        // Descanso
+        ScheduleBlockEntity(title = "Universidad", type = "UNIVERSITY", dayOfWeek = 2, startTime = "19:00", endTime = "22:00", notes = "Cenar a las 18:00 antes de clase."),
+        ScheduleBlockEntity(title = "Universidad", type = "UNIVERSITY", dayOfWeek = 4, startTime = "18:00", endTime = "21:00", notes = "Cenar a las 17:30 antes de clase."),
+        ScheduleBlockEntity(title = "Universidad (Bloque 1)", type = "UNIVERSITY", dayOfWeek = 5, startTime = "17:00", endTime = "20:00", notes = "Llevar merienda/comida ligera para pausa."),
+        ScheduleBlockEntity(title = "Universidad (Bloque 2)", type = "UNIVERSITY", dayOfWeek = 5, startTime = "20:00", endTime = "22:00"),
+        ScheduleBlockEntity(title = "Universidad (Mañana)", type = "UNIVERSITY", dayOfWeek = 6, startTime = "08:00", endTime = "12:00", notes = "Desayunar a las 07:15 antes de clase."),
+        ScheduleBlockEntity(title = "Universidad (Noche)", type = "UNIVERSITY", dayOfWeek = 6, startTime = "19:00", endTime = "20:00"),
+
+        // Gimnasio (6 Días)
+        ScheduleBlockEntity(title = "Gimnasio (Pecho y Tríceps)", type = "GYM", dayOfWeek = 1, startTime = "18:00", endTime = "19:15"),
+        ScheduleBlockEntity(title = "Gimnasio (Espalda y Bíceps)", type = "GYM", dayOfWeek = 2, startTime = "06:00", endTime = "07:15"),
+        ScheduleBlockEntity(title = "Gimnasio (Piernas y Abdomen)", type = "GYM", dayOfWeek = 3, startTime = "18:00", endTime = "19:15"),
+        ScheduleBlockEntity(title = "Gimnasio (Hombros y Pecho)", type = "GYM", dayOfWeek = 4, startTime = "06:00", endTime = "07:15"),
+        ScheduleBlockEntity(title = "Gimnasio (Espalda y Brazos)", type = "GYM", dayOfWeek = 5, startTime = "06:00", endTime = "07:15"),
+        ScheduleBlockEntity(title = "Gimnasio (Piernas, Abdomen y Cardio)", type = "GYM", dayOfWeek = 6, startTime = "13:30", endTime = "14:45"),
+
+        // Descanso / Hora de dormir
         ScheduleBlockEntity(title = "Hora de dormir", type = "SLEEP", dayOfWeek = 1, startTime = "23:00", endTime = "23:30"),
         ScheduleBlockEntity(title = "Hora de dormir", type = "SLEEP", dayOfWeek = 2, startTime = "23:00", endTime = "23:30"),
         ScheduleBlockEntity(title = "Hora de dormir", type = "SLEEP", dayOfWeek = 3, startTime = "23:00", endTime = "23:30"),
@@ -92,29 +167,34 @@ object SeedData {
         ScheduleBlockEntity(title = "Hora de dormir", type = "SLEEP", dayOfWeek = 5, startTime = "23:00", endTime = "23:30"),
         ScheduleBlockEntity(title = "Hora de dormir", type = "SLEEP", dayOfWeek = 6, startTime = "23:00", endTime = "23:30"),
         ScheduleBlockEntity(title = "Hora de dormir", type = "SLEEP", dayOfWeek = 7, startTime = "23:00", endTime = "23:30"),
-        // Comidas
-        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 1, startTime = "06:30", endTime = "07:00"),
-        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 2, startTime = "06:30", endTime = "07:00"),
-        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 3, startTime = "06:30", endTime = "07:00"),
-        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 4, startTime = "06:30", endTime = "07:00"),
-        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 5, startTime = "06:30", endTime = "07:00"),
-        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 6, startTime = "06:30", endTime = "07:00"),
-        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 7, startTime = "06:30", endTime = "07:00")
+
+        // Comidas diarias fijadas
+        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 1, startTime = "07:15", endTime = "07:45"),
+        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 2, startTime = "07:15", endTime = "07:45"),
+        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 3, startTime = "07:15", endTime = "07:45"),
+        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 4, startTime = "07:15", endTime = "07:45"),
+        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 5, startTime = "07:15", endTime = "07:45"),
+        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 6, startTime = "07:15", endTime = "07:45"),
+        ScheduleBlockEntity(title = "Desayuno", type = "MEAL", dayOfWeek = 7, startTime = "07:15", endTime = "07:45")
     )
 
     fun reminderSettings(): List<ReminderSettingEntity> = listOf(
-        ReminderSettingEntity(key = "breakfast", title = "Desayuno", type = "MEAL", hour = 6, minute = 30, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
-        ReminderSettingEntity(key = "snack_am", title = "Merienda (mañana)", type = "MEAL", hour = 10, minute = 30, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
-        ReminderSettingEntity(key = "lunch", title = "Almuerzo", type = "MEAL", hour = 12, minute = 30, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
-        ReminderSettingEntity(key = "snack_pm", title = "Merienda (tarde)", type = "MEAL", hour = 16, minute = 0, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
-        ReminderSettingEntity(key = "dinner", title = "Cena", type = "MEAL", hour = 20, minute = 0, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
-        ReminderSettingEntity(key = "water", title = "Beber agua", type = "WATER", hour = 9, minute = 0, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
-        ReminderSettingEntity(key = "gym_mon", title = "Entrenamiento (lunes)", type = "WORKOUT", hour = 18, minute = 0, daysOfWeek = "1", enabled = true),
-        ReminderSettingEntity(key = "gym_wed", title = "Entrenamiento (miércoles)", type = "WORKOUT", hour = 18, minute = 0, daysOfWeek = "3", enabled = true),
-        ReminderSettingEntity(key = "gym_sat", title = "Entrenamiento (sábado)", type = "WORKOUT", hour = 13, minute = 30, daysOfWeek = "6", enabled = true),
-        ReminderSettingEntity(key = "gym_sun", title = "Entrenamiento (domingo)", type = "WORKOUT", hour = 9, minute = 0, daysOfWeek = "7", enabled = true),
-        ReminderSettingEntity(key = "sleep", title = "Preparación para dormir", type = "SLEEP", hour = 23, minute = 0, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
-        ReminderSettingEntity(key = "weekly_weight", title = "Registro semanal de peso", type = "WEIGHT", hour = 8, minute = 0, daysOfWeek = "1", enabled = true),
-        ReminderSettingEntity(key = "friday_class_connect", title = "Conectar a clase (viernes, desde trabajo)", type = "CUSTOM", hour = 16, minute = 50, daysOfWeek = "5", enabled = true)
+        ReminderSettingEntity(key = "breakfast", title = "Desayuno (7:15 AM)", description = "2 huevos, 3 claras, avena y guineo", type = "MEAL", hour = 7, minute = 15, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
+        ReminderSettingEntity(key = "snack_am", title = "Merienda AM (10:00 AM)", description = "Yogur griego y 15g almendras", type = "MEAL", hour = 10, minute = 0, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
+        ReminderSettingEntity(key = "lunch", title = "Almuerzo (1:00 PM)", description = "150g pollo, 150g arroz, 100g habichuelas y ensalada", type = "MEAL", hour = 13, minute = 0, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
+        ReminderSettingEntity(key = "snack_pm", title = "Merienda PM (4:30 PM)", description = "Sándwich integral de atún con vegetal", type = "MEAL", hour = 16, minute = 30, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
+        ReminderSettingEntity(key = "dinner", title = "Cena (7:30 PM / 8:30 PM)", description = "150g pescado/pollo, 200g batata y veget.", type = "MEAL", hour = 19, minute = 30, daysOfWeek = "1,3,7", enabled = true),
+        ReminderSettingEntity(key = "dinner_tue", title = "Cena anticipada Martes (6:00 PM)", description = "Cenar antes de clase universitaria", type = "MEAL", hour = 18, minute = 0, daysOfWeek = "2", enabled = true),
+        ReminderSettingEntity(key = "dinner_thu", title = "Cena anticipada Jueves (5:30 PM)", description = "Cenar antes de clase universitaria", type = "MEAL", hour = 17, minute = 30, daysOfWeek = "4", enabled = true),
+        ReminderSettingEntity(key = "dinner_fri", title = "Pausa / Comida Viernes (4:45 PM)", description = "Comida rápida entre trabajo y clase", type = "MEAL", hour = 16, minute = 45, daysOfWeek = "5", enabled = true),
+        ReminderSettingEntity(key = "water", title = "Beber agua", description = "Meta: 8-10 vasos (2.5 L)", type = "WATER", hour = 9, minute = 0, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
+        ReminderSettingEntity(key = "gym_mon", title = "Entrenamiento Lunes (6:00 PM)", description = "Pecho y tríceps", type = "WORKOUT", hour = 18, minute = 0, daysOfWeek = "1", enabled = true),
+        ReminderSettingEntity(key = "gym_tue", title = "Entrenamiento Martes (6:00 AM)", description = "Espalda y bíceps", type = "WORKOUT", hour = 6, minute = 0, daysOfWeek = "2", enabled = true),
+        ReminderSettingEntity(key = "gym_wed", title = "Entrenamiento Miércoles (6:00 PM)", description = "Piernas y abdomen", type = "WORKOUT", hour = 18, minute = 0, daysOfWeek = "3", enabled = true),
+        ReminderSettingEntity(key = "gym_thu", title = "Entrenamiento Jueves (6:00 AM)", description = "Hombros y pecho", type = "WORKOUT", hour = 6, minute = 0, daysOfWeek = "4", enabled = true),
+        ReminderSettingEntity(key = "gym_fri", title = "Entrenamiento Viernes (6:00 AM)", description = "Espalda y brazos", type = "WORKOUT", hour = 6, minute = 0, daysOfWeek = "5", enabled = true),
+        ReminderSettingEntity(key = "gym_sat", title = "Entrenamiento Sábado (1:30 PM)", description = "Piernas, abdomen y cardio", type = "WORKOUT", hour = 13, minute = 30, daysOfWeek = "6", enabled = true),
+        ReminderSettingEntity(key = "sleep", title = "Preparación para dormir (11:00 PM)", description = "Descanso nocturno recomendado", type = "SLEEP", hour = 23, minute = 0, daysOfWeek = "1,2,3,4,5,6,7", enabled = true),
+        ReminderSettingEntity(key = "weekly_weight", title = "Registro semanal de peso", description = "Pésate en ayunas el lunes", type = "WEIGHT", hour = 8, minute = 0, daysOfWeek = "1", enabled = true)
     )
 }

@@ -1,4 +1,4 @@
-package com.fitbs.app.notifications
+﻿package com.fitbs.app.notifications
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -21,19 +21,21 @@ class ReminderReceiver : BroadcastReceiver() {
                 val db = FitBSDatabase.getInstance(context)
                 val reminder = if (reminderId > 0) db.reminderDao().getById(reminderId) else null
 
-                // Reschedule next occurrence even if we skip this one
-                if (reminder != null && reminder.enabled) {
+                // Reschedule next occurrence (or clear) based on current persisted state.
+                if (reminder != null) {
                     ReminderScheduler.schedule(context, reminder)
                 }
 
+                val shouldNotify = reminder?.enabled == true && reminder.notifyEnabled
                 val blocked = isBlockedNow(db)
-                if (!blocked) {
-                    val message = messageFor(type, title)
-                    val channel = if (type == "WATER") NotificationHelper.CHANNEL_WATER else NotificationHelper.CHANNEL_REMINDERS
+                if (shouldNotify && !blocked) {
+                    val message = messageFor(reminder.type, reminder.title, reminder.description)
+                    val channel = if (reminder.type == "WATER") NotificationHelper.CHANNEL_WATER else NotificationHelper.CHANNEL_REMINDERS
+                    val notifId = (reminder.id % Int.MAX_VALUE).toInt().let { if (it == 0) reminder.hashCode() else it }
                     NotificationHelper.showReminder(
                         context = context,
-                        id = (reminderId.takeIf { it > 0 } ?: System.currentTimeMillis()).toInt(),
-                        title = title,
+                        id = notifId,
+                        title = reminder.title,
                         message = message,
                         channelId = channel
                     )
@@ -54,13 +56,17 @@ class ReminderReceiver : BroadcastReceiver() {
         }
     }
 
-    private fun messageFor(type: String, title: String): String = when (type) {
-        "MEAL" -> "Es hora de tu registro/comida: $title."
-        "WATER" -> "Toma un vaso de agua y mantén tu hidratación al día."
-        "WORKOUT" -> "Hora de entrenar. Marca tus ejercicios al completarlos."
-        "SLEEP" -> "Prepárate para dormir. Un buen descanso mejora tu progreso."
-        "WEIGHT" -> "Registra tu peso semanal para ver tu progreso real."
-        else -> "Recordatorio: $title."
+    private fun messageFor(type: String, title: String, description: String): String {
+        val custom = description.trim()
+        if (custom.isNotBlank()) return custom
+        return when (type) {
+            "MEAL" -> "Es hora de $title. Registra tu comida para mantener tu control."
+            "WATER" -> "Toma un vaso de agua y mantén tu hidratación al día."
+            "WORKOUT" -> "Hora de entrenar. Registra tu sesión cuando la completes."
+            "SLEEP" -> "Prepárate para dormir. Un buen descanso mejora tu progreso."
+            "WEIGHT" -> "Registra tu peso para ver tu progreso real."
+            else -> "Aviso: $title"
+        }
     }
 
     companion object {
@@ -69,3 +75,4 @@ class ReminderReceiver : BroadcastReceiver() {
         const val EXTRA_TYPE = "extra_type"
     }
 }
+

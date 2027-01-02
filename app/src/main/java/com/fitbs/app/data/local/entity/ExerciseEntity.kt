@@ -14,5 +14,11 @@ data class ExerciseEntity(
     val restSeconds: Int = 60,
     val weightLb: Double = 0.0,
     val isHomeAlternative: Boolean = false,
-    val notes: String = ""
+    val notes: String = "",
+    val imageStartResName: String = "",
+    val imageEndResName: String = "",
+    val instructions: String = "",
+    val commonMistakes: String = "",
+    val isCustom: Boolean = false,
+    val sortOrder: Int = 0
 )

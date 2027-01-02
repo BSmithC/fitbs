@@ -8,9 +8,11 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.fitbs.app.data.repository.AppContainer
 import com.fitbs.app.ui.fitBSApp
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -43,6 +45,13 @@ data class RegisterUiState(
     val isSuccess: Boolean = false
 )
 
+/** Controls the one-time startup gate so a remembered session never flashes Login first. */
+sealed interface SessionRestoreState {
+    data object Checking : SessionRestoreState
+    data object ShowRestoreSplash : SessionRestoreState
+    data object Ready : SessionRestoreState
+}
+
 class AuthViewModel(private val container: AppContainer) : ViewModel() {
 
     private val authRepository = container.authRepository
@@ -52,6 +61,34 @@ class AuthViewModel(private val container: AppContainer) : ViewModel() {
 
     private val _registerState = MutableStateFlow(RegisterUiState())
     val registerState: StateFlow<RegisterUiState> = _registerState.asStateFlow()
+
+    private val _sessionRestoreState = MutableStateFlow<SessionRestoreState>(SessionRestoreState.Checking)
+    val sessionRestoreState: StateFlow<SessionRestoreState> = _sessionRestoreState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val isLoggedIn = container.userPreferences.isLoggedInFlow.first()
+            val rememberMe = container.userPreferences.rememberMeFlow.first()
+            val email = container.userPreferences.userEmailFlow.first()
+
+            when {
+                isLoggedIn && rememberMe && email.isNotBlank() -> {
+                    // Valid locally remembered demo session: show branded restore splash, then enter app.
+                    _sessionRestoreState.value = SessionRestoreState.ShowRestoreSplash
+                    delay(1400)
+                    _sessionRestoreState.value = SessionRestoreState.Ready
+                }
+                isLoggedIn && (!rememberMe || email.isBlank()) -> {
+                    // Session exists but is not restorable (remember disabled / incomplete) -> require login.
+                    container.userPreferences.clearTransientSession()
+                    _sessionRestoreState.value = SessionRestoreState.Ready
+                }
+                else -> {
+                    _sessionRestoreState.value = SessionRestoreState.Ready
+                }
+            }
+        }
+    }
 
     fun onLoginEmailChanged(email: String) {
         _loginState.update { it.copy(email = email, emailError = null, generalError = null) }

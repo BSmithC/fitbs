@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,21 +17,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -43,11 +40,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.fitbs.app.data.local.entity.ExerciseEntity
+import com.fitbs.app.data.local.entity.WorkoutRoutineEntity
 import com.fitbs.app.ui.components.EmptyState
 import com.fitbs.app.ui.components.FitBSAccentBar
 import com.fitbs.app.ui.components.FitBSBadge
@@ -59,13 +55,11 @@ import com.fitbs.app.ui.components.FitBSInlineBanner
 import com.fitbs.app.ui.components.FitBSRingProgress
 import com.fitbs.app.ui.components.FitBSScreenHeader
 import com.fitbs.app.ui.components.FitBSSectionHeader
-import com.fitbs.app.ui.components.FitBSTextField
 import com.fitbs.app.ui.components.FitBSWeekDayStrip
 import com.fitbs.app.ui.components.SectionCard
 import com.fitbs.app.ui.theme.FitBSSpacing
 import com.fitbs.app.ui.theme.FitBSType
 import com.fitbs.app.ui.theme.OrangePrimary
-import com.fitbs.app.ui.theme.OrangeSecondary
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -73,14 +67,18 @@ import java.util.Locale
 
 @Composable
 fun TrainingScreen(
-    viewModel: TrainingViewModel = viewModel(factory = TrainingViewModel.Factory),
-    onOpenExerciseDetail: (Long) -> Unit = {}
+    onStartActiveWorkout: (WorkoutRoutineEntity) -> Unit = {},
+    onOpenExerciseDetail: (Long) -> Unit = {},
+    viewModel: TrainingViewModel = viewModel(factory = TrainingViewModel.Factory)
 ) {
     val state by viewModel.uiState.collectAsState()
     var elapsedSeconds by remember { mutableStateOf(0) }
     var showFinishDialog by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var showHomeOnly by remember { mutableStateOf(false) }
+    var selectedExerciseForDetail by remember { mutableStateOf<ExerciseEntity?>(null) }
+    var showAddExerciseDialog by remember { mutableStateOf(false) }
+    var showCreateCustomDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(state.isSessionActive, state.sessionStartedAtMillis) {
         if (state.isSessionActive && state.sessionStartedAtMillis != null) {
@@ -95,7 +93,6 @@ fun TrainingScreen(
     }
     LaunchedEffect(state.restRunning) {
         if (state.restRunning) {
-            // tickRest() sets restRunning = false at zero, which cancels this effect.
             while (true) {
                 delay(1000)
                 viewModel.tickRest()
@@ -135,12 +132,19 @@ fun TrainingScreen(
         verticalArrangement = Arrangement.spacedBy(FitBSSpacing.SectionGap)
     ) {
         FitBSScreenHeader(
-            eyebrow = "ENTRENAMIENTO",
-            title = "Tu rutina",
-            subtitle = "Gimnasio y casa · series, cargas y descanso"
+            eyebrow = "ENTRENAMIENTO GYM & CASA",
+            title = "Tu rutina diaria",
+            subtitle = "Rutinas estructuradas, cargas, series e ilustraciones técnicas"
         )
 
         if (message != null) FitBSInlineBanner(message!!, onDismiss = { message = null })
+
+        // Add Exercise Main Action Button
+        FitBSButton(
+            text = "+ Agregar ejercicio a la rutina",
+            onClick = { showAddExerciseDialog = true },
+            leadingIcon = Icons.Default.Add
+        )
 
         // Weekly calendar strip
         FitBSWeekDayStrip(
@@ -150,9 +154,10 @@ fun TrainingScreen(
             todayDay = todayDow
         )
 
-        // Hero: day routine with session controls
+        // Hero: day routine with session controls & Start Workout Mode button
         FitBSHeroCard {
-            if (selectedRoutine == null) {
+            val routineToStart = selectedRoutine?.routine
+            if (routineToStart == null || selectedRoutine == null) {
                 EmptyState("No hay rutina asignada para ${dayName(state.selectedDayOfWeek)}. Selecciona otro día.")
             } else {
                 Row(
@@ -161,16 +166,16 @@ fun TrainingScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        FitBSBadge("${dayName(state.selectedDayOfWeek)} · ${selectedRoutine.routine.scheduledTime}")
+                        FitBSBadge("${dayName(state.selectedDayOfWeek)} · ${routineToStart.scheduledTime}")
                         Spacer(Modifier.height(FitBSSpacing.EyebrowToTitle))
                         Text(
-                            text = selectedRoutine.routine.name,
+                            text = routineToStart.name,
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(Modifier.height(FitBSSpacing.CardTitleToSubtitle))
                         Text(
-                            text = routineMuscles.ifBlank { "Grupos musculares generales" },
+                            text = "Músculos: ${routineMuscles.ifBlank { "General" }} · ${routineToStart.durationMinutes} min",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -213,10 +218,10 @@ fun TrainingScreen(
                         }
                     } else {
                         FitBSButton(
-                            text = "Iniciar entrenamiento",
+                            text = "Iniciar Modo Entrenamiento",
                             onClick = {
-                                viewModel.startSession()
-                                message = "Sesión iniciada. Registra cada ejercicio al completarlo."
+                                viewModel.startSession(selectedRoutine)
+                                onStartActiveWorkout(routineToStart)
                             },
                             leadingIcon = Icons.Default.PlayArrow
                         )
@@ -231,7 +236,7 @@ fun TrainingScreen(
             }
         }
 
-        // Active rest timer (shared with exercise detail screen)
+        // Active rest timer
         if (state.restSecondsRemaining > 0 || state.restRunning) {
             SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -260,8 +265,8 @@ fun TrainingScreen(
         // Exercise list
         if (selectedRoutine != null) {
             FitBSSectionHeader(
-                title = "Ejercicios",
-                subtitle = "Toca un ejercicio para ver su detalle"
+                title = "Ejercicios de la Rutina",
+                subtitle = "Toca la (i) para ver la técnica explicada de 2 pasos"
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FitBSChoiceChip("Todos", !showHomeOnly, { showHomeOnly = false }, Modifier.weight(1f))
@@ -269,7 +274,7 @@ fun TrainingScreen(
             }
             val visible = if (showHomeOnly) homeExercises else gymExercises
             if (visible.isEmpty()) {
-                EmptyState(if (showHomeOnly) "No hay alternativas para entrenar en casa este día." else "No hay ejercicios registrados.")
+                EmptyState(if (showHomeOnly) "No hay alternativas para entrenar en casa este día." else "No hay ejercicios registrados en esta rutina.")
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     visible.forEach { exercise ->
@@ -285,7 +290,10 @@ fun TrainingScreen(
                                     state.todayLogs.find { it.exerciseId == exercise.id }?.weightLb ?: exercise.weightLb
                                 )
                             },
-                            onOpenDetail = { onOpenExerciseDetail(exercise.id) },
+                            onOpenDetail = {
+                                selectedExerciseForDetail = exercise
+                                onOpenExerciseDetail(exercise.id)
+                            },
                             onStartRest = { viewModel.startRest(exercise.restSeconds) }
                         )
                     }
@@ -316,7 +324,7 @@ fun TrainingScreen(
         }
 
         // Session history from real logs
-        FitBSSectionHeader(title = "Historial de sesiones", subtitle = "Ejercicios marcados como completados")
+        FitBSSectionHeader(title = "Historial de Sesiones", subtitle = "Ejercicios completados")
         SectionCard {
             if (historyGrouped.isEmpty()) {
                 EmptyState("Aún no has registrado sesiones completadas.")
@@ -358,6 +366,55 @@ fun TrainingScreen(
                 message = "Sesión finalizada y guardada."
             },
             onDismiss = { showFinishDialog = false }
+        )
+    }
+
+    if (showAddExerciseDialog) {
+        AddExerciseToRoutineDialog(
+            onDismiss = { showAddExerciseDialog = false },
+            onSaveExercise = { dayNum, exerciseConfigured ->
+                val targetRoutine = state.routines.find { it.routine.dayOfWeek == dayNum }
+                if (targetRoutine != null) {
+                    viewModel.addExerciseToRoutine(targetRoutine.routine.id, exerciseConfigured)
+                    message = "Ejercicio '${exerciseConfigured.name}' agregado a la rutina del ${dayName(dayNum)}."
+                } else {
+                    val newRoutine = WorkoutRoutineEntity(
+                        name = "Rutina del ${dayName(dayNum)}",
+                        dayOfWeek = dayNum,
+                        muscleGroups = exerciseConfigured.muscleGroup,
+                        isUserCreated = true
+                    )
+                    viewModel.saveRoutine(newRoutine)
+                    viewModel.addExerciseToRoutine(newRoutine.id, exerciseConfigured)
+                    message = "Rutina creada y ejercicio '${exerciseConfigured.name}' guardado."
+                }
+                showAddExerciseDialog = false
+            },
+            onCreateCustom = {
+                showAddExerciseDialog = false
+                showCreateCustomDialog = true
+            }
+        )
+    }
+
+    if (showCreateCustomDialog) {
+        CreateCustomExerciseDialog(
+            onDismiss = { showCreateCustomDialog = false },
+            onSaveCustomExercise = { customEx ->
+                val targetRoutine = selectedRoutine?.routine ?: state.routines.firstOrNull()?.routine
+                if (targetRoutine != null) {
+                    viewModel.addExerciseToRoutine(targetRoutine.id, customEx)
+                    message = "Ejercicio personalizado '${customEx.name}' creado y guardado."
+                }
+                showCreateCustomDialog = false
+            }
+        )
+    }
+
+    selectedExerciseForDetail?.let { ex ->
+        ExerciseDetailDialog(
+            exercise = ex,
+            onDismiss = { selectedExerciseForDetail = null }
         )
     }
 }
@@ -420,8 +477,8 @@ private fun ExerciseRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            IconButton(onClick = onStartRest) {
-                Icon(Icons.Default.Timer, contentDescription = "Iniciar descanso de ${exercise.restSeconds} s", tint = OrangePrimary)
+            IconButton(onClick = onOpenDetail) {
+                Icon(Icons.Default.Info, contentDescription = "Ver técnica explicada", tint = OrangePrimary)
             }
         }
     }

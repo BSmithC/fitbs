@@ -23,13 +23,13 @@ data class UserProfile(
     val targetWeightLb: Double = 155.0,
     val targetMinLb: Double = 155.0,
     val targetMaxLb: Double = 157.0,
-    val calorieTarget: Int = 1850,
-    val proteinTargetG: Int = 140,
-    val carbTargetG: Int = 180,
-    val fatTargetG: Int = 63,
+    val calorieTarget: Int = 2150,
+    val proteinTargetG: Int = 145,
+    val carbTargetG: Int = 240,
+    val fatTargetG: Int = 65,
     val bedtime: String = "23:00",
     val activityLevel: String = "Moderado",
-    val dietPreference: String = "Equilibrada",
+    val dietPreference: String = "Variada",
     val photoUri: String = ""
 )
 
@@ -79,13 +79,13 @@ class UserPreferencesRepository(private val context: Context) {
             targetWeightLb = prefs[Keys.TARGET_WEIGHT]?.toDoubleOrNull() ?: 155.0,
             targetMinLb = prefs[Keys.TARGET_MIN]?.toDoubleOrNull() ?: 155.0,
             targetMaxLb = prefs[Keys.TARGET_MAX]?.toDoubleOrNull() ?: 157.0,
-            calorieTarget = prefs[Keys.CALORIE_TARGET] ?: 1850,
-            proteinTargetG = prefs[Keys.PROTEIN_TARGET] ?: 140,
-            carbTargetG = prefs[Keys.CARB_TARGET] ?: 180,
-            fatTargetG = prefs[Keys.FAT_TARGET] ?: 63,
+            calorieTarget = prefs[Keys.CALORIE_TARGET] ?: 2150,
+            proteinTargetG = prefs[Keys.PROTEIN_TARGET] ?: 145,
+            carbTargetG = prefs[Keys.CARB_TARGET] ?: 240,
+            fatTargetG = prefs[Keys.FAT_TARGET] ?: 65,
             bedtime = prefs[Keys.BEDTIME] ?: "23:00",
             activityLevel = prefs[Keys.ACTIVITY_LEVEL] ?: "Moderado",
-            dietPreference = prefs[Keys.DIET_PREFERENCE] ?: "Equilibrada",
+            dietPreference = prefs[Keys.DIET_PREFERENCE] ?: "Variada",
             photoUri = prefs[Keys.PHOTO_URI] ?: ""
         )
     }
@@ -154,9 +154,26 @@ class UserPreferencesRepository(private val context: Context) {
         }
     }
 
+    /**
+     * Clears the local demo session. Profile/preferences data remain on device.
+     */
     suspend fun logout() {
         context.dataStore.edit { prefs ->
             prefs[Keys.IS_LOGGED_IN] = false
+            prefs[Keys.REMEMBER_ME] = false
+            prefs[Keys.USER_EMAIL] = ""
+        }
+    }
+
+    /**
+     * Invalidates a non-restorable session (logged in but "remember me" was disabled).
+     * Used on cold start so the user is not restored silently without consent.
+     */
+    suspend fun clearTransientSession() {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.IS_LOGGED_IN] = false
+            prefs[Keys.REMEMBER_ME] = false
+            prefs[Keys.USER_EMAIL] = ""
         }
     }
 

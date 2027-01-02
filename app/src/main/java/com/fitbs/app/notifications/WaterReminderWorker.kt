@@ -14,6 +14,11 @@ class WaterReminderWorker(
         val db = FitBSDatabase.getInstance(applicationContext)
         val now = LocalDateTime.now()
         val day = now.dayOfWeek.value
+        val water = db.reminderDao().getAll().firstOrNull {
+            it.type == "WATER" && it.enabled && it.notifyEnabled &&
+                ReminderScheduler.parseDays(it.daysOfWeek).contains(day)
+        } ?: return Result.success()
+
         val time = "%02d:%02d".format(now.hour, now.minute)
         val blocks = db.scheduleDao().getEnabledForDay(day)
         val blocked = blocks.any { b ->
@@ -23,11 +28,12 @@ class WaterReminderWorker(
         val hour = now.hour
         if (blocked || hour < 8 || hour >= 22) return Result.success()
 
+        val message = water.description.trim().ifBlank { "Toma un vaso de agua y mantén tu hidratación al día." }
         NotificationHelper.showReminder(
             context = applicationContext,
-            id = 1001,
-            title = "Hidratación",
-            message = "Toma un vaso de agua y mantén tu hidratación al día.",
+            id = (water.id % Int.MAX_VALUE).toInt().let { if (it == 0) water.hashCode() else it },
+            title = water.title,
+            message = message,
             channelId = NotificationHelper.CHANNEL_WATER
         )
         return Result.success()

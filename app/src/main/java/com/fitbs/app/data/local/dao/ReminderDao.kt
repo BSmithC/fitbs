@@ -33,4 +33,7 @@ interface ReminderDao {
 
     @Query("SELECT * FROM reminder_settings WHERE id = :id LIMIT 1")
     suspend fun getById(id: Long): ReminderSettingEntity?
+
+    @Query("SELECT * FROM reminder_settings ORDER BY hour ASC, minute ASC")
+    suspend fun getAll(): List<ReminderSettingEntity>
 }
